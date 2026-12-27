@@ -1,0 +1,447 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=29mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,fancyhdr}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\newcommand{\AuthorLine}{Tae Coshida}
+\usepackage[colorlinks=true,allcolors=kwblue,pdfauthor={\AuthorLine},pdftitle={Support-decreasing regularization and the Knudsen-Weinberger conjecture}]{hyperref}
+\definecolor{kwblue}{RGB}{24,67,106}
+\definecolor{kwslate}{RGB}{67,86,102}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{kwslate}Support-decreasing regularization}
+\fancyhead[R]{\small\color{kwslate}Knudsen--Weinberger conjecture}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{ex}[thm]{Example}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\TV}{d_{\mathrm{TV}}}
+\newcommand{\LP}{d_{\mathrm{LP}}}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\A}{\mathcal A}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\acat}{\operatorname{acat}}
+\newcommand{\dcat}{\operatorname{dcat}}
+\newcommand{\ATC}{\operatorname{ATC}}
+\newcommand{\dTC}{\operatorname{dTC}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Supp}{\operatorname{supp}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\B}{\mathcal B}
+\newcommand{\cP}{P(\K)}
+\newcommand{\sub}{\subseteq}
+\newcommand{\half}{\tfrac12}
+\emergencystretch=1.8em
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1pt}
+\linespread{1.035}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\sffamily\color{kwslate}28 DECEMBER 2026}\\[13pt]
+{\LARGE\bfseries\color{kwblue} Support-decreasing regularization and the\\[4pt]
+Knudsen--Weinberger conjecture\par}
+\ifx\AuthorLine\empty\else\medskip{\large\AuthorLine\par}\fi
+\end{center}
+\vspace{3pt}
+\begin{abstract}
+We prove the Knudsen--Weinberger conjecture on analog and distributional category and topological complexity, including the sequential case. For every continuous map with metrizable domain and every finite bound on the number of atoms, the identity from the quotient topology to the L\'evy--Prokhorov topology on fiberwise probability measures is a homotopy equivalence over the base. A single deformation of all finite laws gives the inverse at each bound. It deletes atoms without introducing new ones and has uniformly small total variation displacement at small times. For hereditary families of supports, we show that a continuous reverse map of this kind exists exactly when face sizes are locally bounded. This criterion also characterizes when every constrained selection problem admits a continuous solution in one topology if and only if it does in the other. We obtain equality of optimal values for uniformly continuous objectives.
+\end{abstract}
+{\small\noindent\textit{MSC 2020.} 55M30.\quad
+\textit{Keywords.} Topological complexity, sectional category, finite probability measures, continuous selection.\par}
+
+\section{Introduction}
+
+Consider a planner that chooses between two paths. As one of the probabilities tends to zero, the corresponding path may escape every compact subset of the path space. The planner can still be continuous for weak convergence of measures. In the quotient topology of finite lists the same family can fail to converge. The question is whether the choice of topology can change the smallest number of paths needed by \emph{any} continuous planner.
+
+Let $E$ be a nonempty metric space. Write $P(E)$ for the probability measures concentrated on finite subsets of $E$, $S(\mu)=\{x:\mu\{x\}>0\}$, and $P_n(E)=\{\mu\in P(E):|S(\mu)|\le n\}$. We use three topologies on $P(E)$ and their subspace topologies. They are the quotient topology $Q$ of all finite probability lists, the L\'evy--Prokhorov topology $L$, and the Wasserstein topology $W_p$, where $1\le p<\infty$. We fix any compatible metric when $E$ is merely metrizable. A map $F$ is \emph{support decreasing} if $S(F\mu)\subseteq S(\mu)$ for every input. The same condition on a homotopy refers to the original input at every time.
+
+\begin{thm}[Section comparison]\label{intro}
+Let $f:E\to B$ be continuous, with $E$ metrizable and $B$ any topological space. Let $P_n(f)$ consist of those $\mu\in P_n(E)$ for which $f(S(\mu))$ is a singleton. Project $\mu$ to its unique image point. For every $n\ge1$ the identity
+\[
+                 P_n(f)_Q\longrightarrow P_n(f)_L
+\]
+is a homotopy equivalence over $B$. For any compatible metric on $E$ and any $1\le p<\infty$, the projection admits a section for one of $Q,W_p,L$ if and only if it admits a section for all three. In particular, for every nonempty path-connected metrizable space $X$,
+\[
+ \acat(X)=\dcat(X), \qquad \ATC_r(X)=\dTC_r(X) \quad (r\ge2).
+\]
+In each invariant a cost of $k$ allows at most $k+1$ atoms. The value is $+\infty$ if no finite stage admits a section. The distributional invariants above are independent of the compatible metric on $X$.
+\end{thm}
+
+The category and two-endpoint cases answer Conjecture~1.2 of Knudsen and Weinberger \cite{kw}. The sequential statement uses their Definition~6.1 and Jauhari's Definitions~3.1 and~3.2 \cite{j}. Dranishnikov and Jauhari \cite{dj} introduced the distributional invariants. The terminology alone does not determine the topology. In their conventions, Jauhari and Knudsen \cite{jk} use the word distributional for the quotient model and explicitly leave the comparison with the metric model open.
+
+Jauhari \cite[Lemma~8.1 and Corollary~8.2]{j} obtained the inequalities $\dcat\le\acat$ and $\dTC_r\le\ATC_r$. For proper maps with metric domain and convenient base, Knudsen and Weinberger \cite[Proposition~5.2]{kwf} proved equality of the sectional invariants. Their proof uses agreement of the finite-stage topologies on compact spaces \cite[Lemma~5.3]{kwf}. Their Theorem~1.3 treats the category of finite groups. For locally finite CW complexes, Dranishnikov \cite[pp.~2--3]{d} states the homotopy equivalence of the finite-stage spaces and explicitly omits its proof. Theorem~\ref{intro} removes the properness hypothesis. Its inverse preserves every support constraint that survives deletion of atoms.
+
+The difficulty is to eliminate atoms that escape while allowing a positive atom to split into arbitrarily many small ones. We bound the \emph{total mass removed at each scale}. At every positive time this forces the supports of nearby outputs into any given neighborhood of the original support. Localizing the support is only one step. Continuity into $Q$ also requires control over the number of surviving atoms. The next result identifies precisely when this is possible.
+
+Call a family $\K$ of nonempty finite subsets of $E$ \emph{hereditary} if it contains all singletons and is closed under nonempty subsets. We call its members faces and put $\cP=\{\mu\in P(E):S(\mu)\in\K\}$. For a space $Z$ consider assignments $z\mapsto\A(z)\subseteq\K$ such that each $\A(z)$ is closed under nonempty subsets. Empty values are allowed. We assume no continuity of this assignment. A set map $u:Z\to\cP$ is \emph{admissible} if $S(u(z))\in\A(z)$ for every $z$.
+
+\begin{thm}[Hereditary supports]\label{main}
+For every hereditary $\K$ the following conditions are equivalent.
+\begin{enumerate}
+\item Each $x\in E$ has an open neighborhood $U$ and a finite bound on $|F|$ for all $F\in\K$ contained in $U$.
+\item There exists a continuous support-decreasing map $\cP_L\to\cP_Q$.
+\item For every space $Z$ and assignment as above, existence of a continuous admissible map is the same for $L,W_p,Q$.
+\end{enumerate}
+When these conditions hold, each identity $\cP_Q\to\cP_L$, $\cP_Q\to\cP_{W_p}$ and $\cP_{W_p}\to\cP_L$ has a support-decreasing homotopy inverse, with both homotopies support decreasing. Let $J$ be a fixed real-valued function on the admissible set maps, uniformly continuous in the supremum total variation distance. Its infimum over the continuous admissible maps is the same for the three topologies, with $\inf\varnothing=+\infty$.
+\end{thm}
+
+The exponent $p$ may be fixed arbitrarily. Our construction works for all such exponents simultaneously. The local bound permits arbitrarily large faces globally, even on a connected space (Example~\ref{variable}). If all finite supports are allowed, condition~(2) holds precisely when $E$ is discrete (Corollary~\ref{discrete}).
+
+\paragraph{Related comparisons.}
+The quotient description belongs to the theory of formal barycenters and symmetric joins \cite{kk,kw}. In a different comparison, Gillespie \cite[Theorem~1]{gil} proved that the natural map from a Vietoris complex to its metric thickening is a weak homotopy equivalence for a uniformly bounded open cover. Adams, Karassev and Virk \cite[Theorem~3.1]{akv} proved a homotopy equivalence for such covers of finite-dimensional Polish spaces. Their source carries the weak topology of a simplicial complex. In our quotient topology even a single atom can move continuously with its position in $E$. The distinction is visible on the one-point supports, whose simplicial realization is discrete.
+
+Section~\ref{sec:top} proves the compactness criterion for $Q$. Section~\ref{sec:reg} constructs the deformation. Section~\ref{sec:sel} proves Theorem~\ref{main}, and Section~\ref{sec:app} deduces the comparison over the base and the statements about paths.
+
+\section{Three topologies on finite laws}\label{sec:top}
+
+Write $\mu(h)=\sum_{x\in S(\mu)}\mu\{x\}h(x)$. The map
+\[
+ q:\coprod_{m\ge1} E^m\times\Delta^{m-1}\longrightarrow P(E),
+ \qquad (x,a)\longmapsto \sum_{i=1}^m a_i\delta_{x_i}
+\]
+induces $Q$. Here $\Delta^{m-1}$ consists of vectors of nonnegative real entries with sum one. Write $q_m$ for the $m$th component. Two lists give the same measure exactly when they agree after removing zero coefficients, merging equal points and permuting. These operations implement \cite[Definition~2.1]{kw}.
+
+For Borel $A$ put $A^\eps=\bigcup_{x\in A}B(x,\eps)$. The distance $\LP(\mu,\nu)$ is the infimum of $\eps>0$ for which, simultaneously for all Borel $A$,
+\[
+ \mu(A)\le \nu(A^\eps)+\eps,\qquad
+ \nu(A)\le \mu(A^\eps)+\eps .
+\]
+This is the convention of \cite[Sec.~2]{dg}. Using strict inequalities gives the same infimum, by slightly increasing the tolerance. It suffices to test finite sets. In the first inequality replace $A$ by $A\cap S(\mu)$ and in the second by $A\cap S(\nu)$. We use
+\[
+ \TV(\mu,\nu)=\sup_A|\mu(A)-\nu(A)|,\qquad
+ W_p(\mu,\nu)^p=\inf_{\pi}\sum_{x,y}\pi_{xy}\,d(x,y)^p .
+\]
+In the first formula the supremum may be taken over Borel sets or all subsets, by intersecting with the union of the two supports. In the second, $\pi$ ranges over nonnegative matrices on $S(\mu)\times S(\nu)$ with row and column sums given by $\mu$ and $\nu$. Every coupling is concentrated on this finite product.
+
+\begin{lem}\label{weak}
+On $P(E)$ the topology $L$ is initial for the evaluations $\mu\mapsto\mu(h)$ with $h$ bounded continuous. For $o\in E$ put $g(x)=d(o,x)^p$. The topology $W_p$ is initial for $L$ together with $\mu\mapsto\mu(g)$. In particular $L\sub W_p\sub Q$.
+\end{lem}
+\begin{proof}
+Fix $\mu=\sum_{i=1}^m a_i\delta_{x_i}$ in reduced form. For small $\rho>0$ the balls $B_i=B(x_i,\rho)$ are disjoint. If $\LP(\mu,\nu)<\eta<\rho$, then $\nu(B_i)\ge a_i-\eta$ by testing the singletons. The same lower bounds, with arbitrarily small $\eta>0$, hold in a weak neighborhood of $\mu$ by testing the continuous functions $(1-d(x_i,\cdot)/\rho)_+$.
+
+For either set of bounds, match $\min(a_i,\nu(B_i))$ from $x_i$ to $B_i$ using proportional parts of the target masses. Couple the two remainders by their product divided by their common mass if positive. The unmatched part has mass at most $m\eta$. The matched pairs have distance less than $\rho$. This bounds $\LP$ by $\max(\rho,m\eta)$ by testing each set in the two directions. For bounded continuous $h$ the error in the integrals is at most
+\[
+ \max_i\sup_{y\in B_i}|h(y)-h(x_i)|+2\|h\|_\infty m\eta .
+\]
+First choose $\rho$ small and then take $\eta$ small. The two estimates prove both inclusions of the weak and $L$ topologies. In particular $L$ depends only on the topology of $E$, even if $E$ is nonseparable. The same need not hold for $W_p$. On $\R$, the laws $(1-1/j)\delta_0+\delta_j/j$ converge to $\delta_0$ in $W_p$ for the truncated distance $\min(1,|x-y|)$, whereas the $p$th power of the distance to $\delta_0$ is $j^{p-1}$ for the usual metric.
+
+A coupling of small $p$-cost gives small $\LP$ by Markov's inequality. The reverse triangle inequality for $L^p$ norms on that coupling bounds the difference of the $p$th roots of the moments by the $p$th root of its cost. Conversely, along any net converging in $L$ with converging $g$-moments, take $R>\max_{S(\mu)}g$. Then
+\[
+ \nu((g-R)_+)=\nu(g)-\nu(\min(g,R))\longrightarrow 0.
+\]
+Use the preceding matching. The cost on matched pairs is at most $\rho^p$. On the remainder use $d(x,y)^p\le 2^{p-1}(g(x)+g(y))$. Since $g(x)\le R$ on the first support and $g(y)\le R+(g(y)-R)_+$ on the second, the remaining cost is at most
+\[
+           2^{p-1}\bigl(2Rm\eta+\nu((g-R)_+)\bigr).
+\]
+Take $\rho$ and $\eta$ arbitrarily small to get convergence in $W_p$. All evaluations used to define these topologies, including the moment, are continuous on each list space by a finite sum. Finality of $Q$ finishes the proof.
+\end{proof}
+
+\begin{prop}[Compact subsets of the quotient]\label{compact}
+A subset $C$ of $P(E)$ is $Q$-compact exactly when it is $L$-compact, the sizes of its supports are bounded, and $\bigcup_{\mu\in C}S(\mu)$ has compact closure in $E$.
+\end{prop}
+\begin{proof}
+The identity to $L$ is continuous and $L$ is Hausdorff, so $Q$ is Hausdorff. If support sizes on a $Q$-compact $C$ were unbounded we could choose $\mu_j\in C$ with strictly increasing sizes. Every subset of this sequence of points is $Q$-closed. Its preimage under any $q_m$ is the preimage of finitely many points, which is closed. This would give an infinite closed discrete subspace of a compact space.
+
+Suppose next that the closure of the combined supports is noncompact. Choose a sequence there with no convergent subsequence. Perturb its $j$th term by less than $1/j$ to obtain $x_j\in S(\mu_j)$ for some $\mu_j\in C$. The new sequence still has no convergent subsequence. Since each support is finite, we can pass to a subsequence with distinct $\mu_j$.
+
+Fix an $m$-list. Each of its vertices has a neighborhood containing only finitely many $x_j$, since otherwise a subsequence would converge to that vertex. On the product of these neighborhoods with $\Delta^{m-1}$, only finitely many $\mu_j$ can occur as images. The preimage of any subset of the $\mu_j$ is therefore closed relative to this neighborhood, being a finite union of closed fibers there. Such neighborhoods cover the list space. Hence every subset of the $\mu_j$ is $Q$-closed, giving the same contradiction.
+
+Conversely let $D$ be the compact closure of the combined supports and $n$ a common positive bound. The image of $D^n\times\Delta^{n-1}$ is $Q$-compact and contains $C$ by padding lists. The $L$-compact set $C$ is $L$-closed and hence $Q$-closed. The empty case is immediate.
+\end{proof}
+
+On such a compact image the identity to $L$ is a homeomorphism onto its image, by compactness and Hausdorffness. We use this observation repeatedly. In particular, if $Z$ is Hausdorff and final for its compact subspaces, an $L$-continuous $u:Z\to P(E)$ is $Q$-continuous precisely when on each compact subset of $Z$ the sizes of its supports are bounded and their union has compact closure. Indeed the proposition gives necessity and the continuity of every compact restriction gives sufficiency. Both bounds may depend on the compact subset.
+
+\begin{prop}\label{stages}
+The subspace $P_n(E)_Q$ is the quotient by $q_n$. For $n\ge2$ it agrees with $P_n(E)_L$ exactly when $E$ is compact.
+\end{prop}
+\begin{proof}
+Suppose $A\sub P_n(E)$ has closed inverse image under $q_n$. Consider a convergent sequence of $m$-lists with measures in $A$. Their vertices and the limit vertices form a compact set $D$, a finite union of convergent sequences with limits. Choose $n$-list representations of their measures with vertices in $D$. They have a convergent subsequence in $D^n\times\Delta^{n-1}$. Its image belongs to $A$ and is the image of the limiting $m$-list by uniqueness of the $L$-limit. Thus $q_m^{-1}A$ is closed for every $m$, since the list spaces are metrizable. This proves the desired quotient assertion. The converse direction uses continuity of $q_n$.
+
+For compact $E$ use the compact image above. Otherwise take $x_j$ without a convergent subsequence in $E$ and $x\in E$. The measures
+\[
+ \mu_j=(1-1/j)\delta_x+(1/j)\delta_{x_j}, \qquad j\ge2,
+\]
+converge in $L$ to $\delta_x$. If they converged in $Q$, the compact set consisting of this sequence and its limit would contradict Proposition~\ref{compact}.
+\end{proof}
+For $n=1$ the two topologies always agree via $x\mapsto\delta_x$.
+
+\paragraph{The neighborhood description of finite barycenters.}
+Remark~2.2 of \cite{kw} discusses how the earlier topology attributed to Fedorchuk compares with $Q$. On metric spaces the neighborhood test in \cite[Sec.~II, p.~23]{cu} gives $L$ on $P_n(E)$. Indeed, at $\mu=\sum_{i=1}^m a_i\delta_{x_i}$ take disjoint open neighborhoods $U_i$ of its distinct atoms. The test requires $|\nu(U_i)-a_i|<\eps$ for each $i$ and less than $\eps$ mass outside their union. An $L$-neighborhood satisfies these bounds by testing the singletons with a tolerance $\eta<\eps/m$ small enough that $B(x_i,\eta)\subset U_i$. The upper bounds follow by summing the lower bounds at the other atoms. Conversely, take the $U_i$ to be disjoint balls of radius $\rho$. The matching in Lemma~\ref{weak} gives $\LP(\mu,\nu)\le\max(\rho,m\eps)$. Thus the two systems of neighborhoods are cofinal. Proposition~\ref{stages} gives the exact compactness criterion for agreement with $Q$ at each $n\ge2$.
+
+\section{One regularization at every support size}\label{sec:reg}
+
+Adams, Frick and Virk \cite[Lemma~4.3]{afv} reweight a measure by a Lipschitz cutoff and normalize it. Their construction moves mass into a fixed open set of finite diameter under a mass concentration hypothesis. Here the cutoff depends on the input law. No target open set is chosen in the construction.
+
+For $j\ge0$ put $r_j=1/(j+1)$ and write $u_+=\max(u,0)$. At time $s\in[0,1]$ define
+\begin{align*}
+ K_j(x,y)&=(1-d(x,y)/r_j)_+,\\
+ q_j^\ast(\mu,x)&=\min\{1,(2-\mu(K_j(x,\cdot))/r_j)_+\},\\
+ b_j(s)&=\tfrac{s}{2}(r_j-r_{j+1}),\qquad
+ a_j(\mu)=\mu(q_j^\ast(\mu,\cdot)),\\
+ \ell_j(s,\mu,x)&=\frac{b_j(s)}{\max\{b_j(s),a_j(\mu)\}}q_j^\ast(\mu,x).
+\end{align*}
+Use $0/0=0$. The star distinguishes the local test from a list map. Set
+\begin{equation}\label{eq:T}
+ w(s,\mu,x)=1-\sup_{j\ge0}\ell_j(s,\mu,x),\qquad
+ T_s\mu(h)=\frac{\mu(w(s,\mu,\cdot)h)}{\mu(w(s,\mu,\cdot))}.
+\end{equation}
+At scale $r_j$ the test $q_j^\ast$ vanishes where the kernel integral is at least $2r_j$ and equals one where it is at most $r_j$. If the average test value exceeds $b_j(s)$, the factor in $\ell_j$ reduces the average loss to exactly $b_j(s)$. Taking the supremum of the losses lets a single scale eliminate an atom completely.
+
+\begin{thm}[Regularization]\label{reg}
+The family in \eqref{eq:T} is well defined on $P(E)$. It starts at the identity, decreases supports and commutes with isometries. For every $\mu$ and $s$ it satisfies $\TV(\mu,T_s\mu)\le s/2$. For $\tau=L,W_p,Q$ the map $(s,\mu)\mapsto T_s\mu$ is continuous from $[0,1]\times P(E)_\tau$ to $P(E)_\tau$. Its restriction to $(0,1]\times P(E)_L$ is continuous into $P(E)_{W_p}$. Moreover, for each $s>0$ and every open $U\supseteq S(\mu)$,
+\begin{equation}\label{eq:local}
+            S(T_t\nu)\sub U
+       \quad\text{for all $(t,\nu)$ near $(s,\mu)$ in $[0,1]\times P(E)_L$.}
+\end{equation}
+\end{thm}
+\begin{proof}
+\emph{Control of the removed mass.}
+Suppress $s,\mu$ in the notation for the weights. If $a_j(\mu)>0$ then $\mu(\ell_j)=\min\{a_j(\mu),b_j(s)\}$. The same formula holds if $a_j(\mu)=0$. Thus $0\le\ell_j\le1$ and $\mu(\ell_j)\le b_j(s)$. Put $w_m=1-\max(\{0\}\cup\{\ell_j:j<m\})$. The pointwise difference $w_m-w$ is bounded by $\sum_{j\ge m}\ell_j$. Summing over the finitely many atoms and telescoping gives
+\[
+ 0\le \mu(w_m-w)\le \sum_{j\ge m}b_j(s)=s r_m/2.
+\]
+In particular $D=1-\mu(w)\le s/2$, so the denominator is at least $1/2$. For every set $A$ we have
+\[
+ \mu(A)-T_s\mu(A)=\mu((1-w)\mathbf 1_A)-D\,T_s\mu(A).
+\]
+Both terms on the right lie in $[0,D]$, proving the claimed bound. At $s=0$ all losses vanish. The construction changes only the weights. For an isometry $i$ the kernel satisfies $K_j(ix,iy)=K_j(x,y)$, so $q_j^\ast(i_*\mu,ix)=q_j^\ast(\mu,x)$ and $a_j(i_*\mu)=a_j(\mu)$. It follows that $T_s(i_*\mu)=i_*(T_s\mu)$.
+
+\emph{Weak continuity.}
+We use the following observation. Suppose $b(t,\nu,x)$ is bounded and continuous, with $\nu$ in the weak topology. Then $(t,\nu)\mapsto\nu(b(t,\nu,\cdot))$ is continuous. At a fixed $(s,\mu)$ subtract the integral against $\nu$ of $b(s,\mu,\cdot)$. The difference in the integrands is small on a common neighborhood of the finite set $S(\mu)$ for $(t,\nu)$ close enough, by continuity at its finitely many points and a finite intersection. The $\nu$-mass outside this neighborhood can be made arbitrarily small by the matching argument of Lemma~\ref{weak}. The subtracted integral tends to $\mu(b(s,\mu,\cdot))$ by weak continuity.
+
+For fixed $j$ the kernel is $1/r_j$-Lipschitz in its first variable uniformly in the second. Consequently $(\mu,x)\mapsto\mu(K_j(x,\cdot))$ is continuous, as is $q_j^\ast$. Apply the observation to get continuity of $a_j$. On $s>0$ the denominators defining $\ell_j$ are positive, so $w_m$ is continuous. For every bounded continuous $h$ a second application gives continuity of $\mu(w_mh)$ there. Its difference from $\mu(wh)$ is bounded by $\|h\|_\infty r_m/2$. Taking uniform limits for $h$ and $1$ proves continuity of the ratio. At time zero the estimate
+\[
+       |T_t\nu(h)-\nu(h)|\le 2\|h\|_\infty\TV(T_t\nu,\nu)\le t\|h\|_\infty
+\]
+gives the conclusion by weak continuity of $\nu\mapsto\nu(h)$. Only the integrals of the truncated weights have been passed to a uniform limit.
+
+\emph{Localization.}
+Fix $s>0$ and $U$ as in the statement. Choose $j$ so large that all $2r_j$-balls about $S(\mu)$ are contained in $U$ and $2r_j$ is smaller than every positive atom mass of $\mu$. Then $a_j(\mu)=0$. Near $(s,\mu)$ we have $a_j(\nu)<b_j(t)$, so that $\ell_j=q_j^\ast$. Also $\nu$ has mass less than $r_j$ outside the union of the $r_j$-balls about $S(\mu)$, by Lemma~\ref{weak}. For $x\notin U$ the kernel vanishes on this union. Thus $\nu(K_j(x,\cdot))<r_j$, giving $\ell_j=1$. This eliminates every such $x$ at once.
+
+\emph{Moments.}
+For $s>0$ apply \eqref{eq:local} with $U=\{g<R\}$, where $g(x)=d(o,x)^p$ and $R>\max_{S(\mu)}g$. The output moment locally agrees with evaluation at the bounded continuous function $\min(g,R)$. At $s=0$ suppose $(t,\nu)\to(0,\mu)$ with $W_p$ input. By the denominator bound $T_t\nu\le 2\nu$ as measures, whence
+\[
+  T_t\nu((g-R)_+)\le2\nu((g-R)_+)\longrightarrow0.
+\]
+Use the bounded truncation again and apply Lemma~\ref{weak}. This gives both claims involving $W_p$.
+
+\emph{Quotient continuity.}
+The product of $q$ with the identity on $I=[0,1]$ is quotient. To see this, suppose a set map $G:P(E)_Q\times I\to Y$ becomes continuous after precomposition with $q\times\mathrm{id}_I$. Surjectivity gives continuous slices $G(\mu,\cdot)$. The adjoint into $C(I,Y)$ with the compact-open topology is continuous after precomposition with $q$, hence continuous by finality. Evaluation is continuous because $I$ is locally compact Hausdorff. This proves continuity of $G$.
+
+It now suffices to test $T$ on each list space times $I$. These domains are metrizable. In a convergent sequence of $m$-lists the input vertices and limit vertices form a compact set $D$. All output laws, including the output at the limit, have at most $m$ atoms in $D$. Joint $L$-continuity therefore gives $Q$-convergence by the compact image observation after Proposition~\ref{compact}. This includes time zero.
+\end{proof}
+
+\section{Hereditary supports and constrained selection}\label{sec:sel}
+
+\begin{lem}\label{lift}
+Assume condition~(1) of Theorem~\ref{main}. Then $(s,\mu)\mapsto T_s\mu$ is continuous from $(0,1]\times\cP_L$ to $\cP_Q$.
+\end{lem}
+\begin{proof}
+Heredity and nonempty output support ensure membership. The source is metrizable, so consider a sequence $(s_j,\mu_j)\to(s,\mu)$ with $s>0$. Write $F_j=S(T_{s_j}\mu_j)$. For every $x\in S(\mu)$ choose an open neighborhood $U_x$ with bound $n_x$. By \eqref{eq:local} all sufficiently late $F_j$ lie in $\bigcup_x U_x$. Each nonempty intersection $F_j\cap U_x$ belongs to $\K$, so
+\[
+                     |F_j|\le\sum_{x\in S(\mu)}n_x
+\]
+eventually. The finitely many earlier indices can be absorbed into a larger bound.
+
+Moreover $D=S(\mu)\cup\bigcup_j F_j$ is compact. From an open cover of $D$ choose finitely many members covering $S(\mu)$, writing them as traces of open sets of $E$. Their ambient union contains every sufficiently late $F_j$ by \eqref{eq:local}. Only finitely many points remain. The entire output sequence and its limit are now in one compact list image, so $L$-convergence implies $Q$-convergence. This argument uses neither completeness of $E$ nor a global bound for $\K$.
+\end{proof}
+
+We record the obstruction to reversing this argument when faces are arbitrarily large in every neighborhood. The classical Brouwer theorem on a finite simplex is enough.
+
+\begin{lem}\label{face}
+Suppose $g:\Delta^{m-1}\to\Delta^{m-1}$ is continuous and $a_i=0$ implies $g_i(a)=0$. Then some value of $g$ has every coordinate positive.
+\end{lem}
+\begin{proof}
+Otherwise each $g(a)$ has a zero coordinate. Define
+\[
+ D_i(a)=\frac{(1/m-g_i(a))_+}{\sum_{k=1}^m(1/m-g_k(a))_+}.
+\]
+The denominator is positive, so $D$ is a continuous self-map. Let $a=D(a)$ be a fixed point. A zero coordinate $a_i$ would give $g_i(a)=0$ and $D_i(a)>0$. Thus every $a_i$ is positive, forcing every $g_i(a)<1/m$ at this same point. This contradicts the sum of the $g_i(a)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+By Lemma~\ref{lift}, (1) gives (2) at every positive time. For the converse, suppose a map $F$ as in (2) exists but at some $x$ the local bound fails. Choose $A_j\in\K$ with $|A_j|>j$ and $A_j\sub B(x,1/j)$, $j\ge1$. Heredity includes the whole probability simplex on $A_j$. Its $L$-topology is the ordinary simplex topology via the compact continuous bijection given by the list map. Restrict $F$ to this simplex and compose with the continuous identity to $L$. Its outputs stay on the simplex, and missing coordinates remain missing. Lemma~\ref{face} produces $\mu_j$ on $A_j$ with $S(F\mu_j)=A_j$. Since $\LP(\mu_j,\delta_x)\le1/j$, these inputs converge in $L$ to $\delta_x$, which belongs to $\cP$ by the singleton hypothesis. The outputs would form a $Q$-convergent sequence and so, with their limit, a compact set of unbounded support sizes. This contradicts Proposition~\ref{compact}.
+
+Given (2), composing with $F$ transports any $L$-continuous admissible map to a $Q$-continuous one since the constraints allow deletion. Passage down the continuous identities gives (3). Conversely take
+\[
+ Z=\cP_L,\qquad
+ \A(\mu)=\{A:\varnothing\ne A\sub S(\mu)\}.
+\]
+The identity is an admissible $L$-map. Any $Q$-continuous admissible map for this assignment witnesses (2). In particular a single assignment suffices to test the converse.
+
+Now fix any finer-to-coarser identity $i$ in the theorem. A reverse map is $T_1$ restricted to the appropriate domain, by Lemma~\ref{lift} and the continuous identities. Each composite is given on measures by $T_1$. On each side $(t,\mu)\mapsto T_t\mu$ is the required homotopy by Theorem~\ref{reg}. At every time the support is contained in the starting support.
+
+Finally let $\mathcal D$ consist of admissible set maps and let $\mathcal D_\tau$ be its continuous members for topology $\tau$. On $\mathcal D$ put
+\[
+ d_\infty(u,v)=\sup\big(\{0\}\cup\{\TV(u(z),v(z)):z\in Z\}\big).
+\]
+This convention covers $Z=\varnothing$. For $u\in\mathcal D_L$ and $s>0$, Lemma~\ref{lift} and heredity give $T_s\circ u\in\mathcal D_Q$. By Theorem~\ref{reg}, $d_\infty(T_s\circ u,u)\le s/2$. Hence $J(T_s\circ u)\to J(u)$ as $s\downarrow0$. Every value in $J(\mathcal D_L)$ lies in the closure of $J(\mathcal D_Q)$. The inclusions
+$\mathcal D_Q\sub\mathcal D_{W_p}\sub\mathcal D_L$
+give equality of all sets of real lower bounds, hence equality of infima in $[-\infty,+\infty]$. When one feasible set is empty they all are, giving $+\infty$. The same argument covers values unbounded below.
+\end{proof}
+
+\begin{cor}\label{discrete}
+A continuous support-decreasing map $P(E)_L\to P(E)_Q$ on the full finite-support space exists if and only if $E$ is discrete.
+\end{cor}
+\begin{proof}
+Take all nonempty finite subsets. A neighborhood on which their cardinalities are bounded is itself finite. A finite open neighborhood in a metric space contains its center as an open singleton, by removing the other finitely many points. In the discrete case singletons give the bound one.
+\end{proof}
+
+\paragraph{Open covers.}
+For an open cover of $E$, let $\K$ consist of the nonempty finite subsets lying in a single cover member. At a nonisolated point $x$, every neighborhood intersects a cover member containing $x$ in an infinite set. This gives faces of arbitrarily large size there. Thus Theorem~\ref{main} permits a support-decreasing map $\cP_L\to\cP_Q$ for this family exactly when $E$ is discrete. The obstruction concerns maps that introduce no new atoms. It does not preclude a homotopy equivalence without this constraint, such as the comparisons with simplicial realizations discussed in Section~1.
+
+\begin{ex}[The infimum can fail to be attained]\label{missing}
+Let $E=\{0,1,2,\dots\}$ with the unit discrete metric, $\K$ all faces of size at most two, and $Z=\{0\}\cup\{1/j:j\ge2\}\sub\R$. Allow all faces at every parameter. Set
+\[
+ u(0)=\delta_0,\qquad
+ u(1/j)=(1-1/j)\delta_0+(1/j)\delta_j.
+\]
+The cost of transporting the small atom to $0$ is $1/j$ for the cost function $d^p$. Hence $u$ is continuous for every $W_p$ and for $L$. If $u$ were $Q$-continuous, the image of the compact space $Z$ would be $Q$-compact. Its combined support is the infinite discrete space $E$, contradicting Proposition~\ref{compact}. The objective $J(v)=d_\infty(v,u)$ is $1$-Lipschitz. Its infimum is zero in all three cases, but only $u$ attains zero. Thus no $Q$-continuous minimizer exists.
+\end{ex}
+
+\begin{rem}
+For infima alone, the proof uses only continuity of $J$ at each $u\in\mathcal D_L$ along the indicated approximations. Without any control of this kind, the objective taking value zero at the $u$ of Example~\ref{missing} and one elsewhere separates the $L$ and $Q$ infima.
+\end{rem}
+
+\begin{ex}[A varying bound and a minimax objective]\label{variable}
+On the real line allow a nonempty finite set $F$ if
+\[
+                  |F|\le 1+\min_{x\in F}\lfloor |x|\rfloor .
+\]
+This family is hereditary. Every bounded interval gives a bound, whereas there are allowed sets of $m$ points in $(m,m+1)$ for every $m\ge1$. Thus the theorem applies on a connected space without a global bound. At a parameter $z$ one may further forbid individual alternatives or pairs of alternatives, with no regularity in $z$, because these restrictions survive deletion.
+
+Here $E=\R$. For a nonempty parameter space let $h_z:E\to[-M,M]$ be arbitrary for some $M\ge0$. The worst expected cost $J(u)=\sup_{z\in Z}u(z)(h_z)$ has the same infimum in each topology. Indeed, for two finite laws the sum of the positive coefficients of their difference equals the sum of the absolute values of its negative coefficients, and both equal the total variation distance in our convention. Thus
+\[
+                   |J(u)-J(v)|\le 2M d_\infty(u,v).
+\]
+Only finite sums are used. This application therefore requires no continuity of the cost in the alternatives.
+\end{ex}
+
+\section{Fixed stages, sections and paths}\label{sec:app}
+
+\begin{prop}\label{finite}
+For $n\ge1$ and $\eps>0$ there is a continuous support-decreasing map $P_n(E)_L\to P_n(E)_Q$ commuting with isometries and having supremum total variation displacement less than $\eps$. Every continuous support-decreasing map in this direction is a homotopy inverse to the identity in the other direction, through homotopies supported in the starting support.
+\end{prop}
+\begin{proof}
+Use the family of sets of size at most $n$ and $T_s$ with $s=\min(1,\eps)>0$. Lemma~\ref{lift} gives continuity and the displacement is at most $s/2<\eps$.
+
+For any such reverse map $F$, on either space use
+\[
+                 H(\mu,t)=(1-t)\mu+tF(\mu).
+\]
+The support lies in $S(\mu)$, so the bound remains $n$. On $L$ the formula is continuous by bounded continuous tests. For $Q$, precompose with $q_n$ times the identity on the interval, which is quotient by Proposition~\ref{stages} and the adjunction used in Theorem~\ref{reg}. On a convergent sequence of lists and times, the support is contained in the compact set of all input vertices and limit vertices. Thus the $L$-continuous expression converges in $Q$ on this sequence. Metrizability of the list domain suffices.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{intro}, the sectional assertion]
+Let $\pi:P_n(f)\to B$ send $\mu$ to $f(x)$ for any $x\in S(\mu)$. For an open $V\sub B$,
+\[
+ \pi^{-1}(V)=\{\mu\in P_n(f):S(\mu)\cap f^{-1}(V)\ne\varnothing\}.
+\]
+The condition that the support meet an open set is $L$-open. Indeed, at a point of the intersection choose a bounded nonnegative continuous function positive there and zero off the open set. Positivity of its integral persists in an $L$-neighborhood. Thus $\pi$ is continuous in all three topologies. The two maps and both homotopies of Proposition~\ref{finite} preserve the common image of every support and hence restrict to maps and homotopies over $B$. Postcomposition takes an $L$-section to a $Q$-section at the same $n$. The other implications use the continuous identities. This reasoning compares the sets of feasible stages even when both are empty.
+\end{proof}
+
+Let $c_\tau(f)$ be the least $k\ge0$ admitting a section at $n=k+1$, with value $+\infty$ if the set is empty. We have proved
+\[
+                  c_Q(f)=c_{W_p}(f)=c_L(f).
+\]
+A map into a subspace is continuous exactly when its composite with the inclusion is continuous. Hence the bounded-image formulation of \cite[Definition~5.1]{kw} gives $c_Q(f)$. A section amounts to a continuous choice of a law supported in $f^{-1}(b)$ for each $b\in B$, so $c_L(f)$ agrees with the distributional convention of \cite[Sec.~5]{kwf}. This proves equality of analog and distributional sectional category for this convention. If a definition first replaces $f$ by a fibration, one may apply the comparison to a common replacement with metrizable total space. The proof does not identify the literal section cost of $f$ with that of a replacement.
+
+\subsection*{Comparison with the convenient category}
+Knudsen and Weinberger \cite[Appendix A]{kw} use compactly generated Hausdorff spaces. In the metric setting the finite list products are metrizable and already compactly generated. The ordinary quotient $P(E)_Q$ is Hausdorff by Lemma~\ref{weak} and compactly generated. Indeed, if a set is closed on every compact subspace, its inverse image is closed on each compact subspace of each list space by continuity. Each such list space is metrizable, so these inverse images are closed and finality applies. The ordinary quotient therefore has the required universal property also in the convenient category.
+
+The locus $P_n(E)$ is closed. A measure outside it meets $n+1$ pairwise disjoint open sets, and these open hitting conditions persist. If $B$ is Hausdorff, failure of the single-fiber condition is likewise witnessed by hitting the two inverse images of disjoint neighborhoods of distinct image points. Hence $P_n(f)$ is closed. Closed subspaces of compactly generated Hausdorff spaces are compactly generated, by the compact-subspace test. Consequently neither subspace requires a change of topology. This verifies the comparison needed for the path maps. The extra statement for arbitrary $B$ uses ordinary topological spaces.
+
+\begin{proof}[Proof of Theorem~\ref{intro}, the path assertions]
+Choose a compatible bounded metric on $X$ and write $I=[0,1]$. On $C(I,X)$ the compact-open topology is induced by the uniform distance. A compact-open condition on a compact set persists under small uniform perturbations by compactness of its image. Conversely, given a uniform radius, cover $I$ by finitely many compact subintervals on each of which the original path has oscillation below one third of that radius. Requiring the image of each interval to lie in a ball of two thirds of the radius around one of its original values gives a compact-open neighborhood inside the uniform ball. The mapping space and its based subspace are therefore metrizable, and compact generation leaves them unchanged. The same applies to finite products of $X$.
+
+For category use paths starting at $x_0$ with projection $\gamma\mapsto\gamma(1)$. In the distributional convention of \cite{dj} paths run from the prescribed point to $x_0$. Time reversal is an isometry for the uniform metric and interchanges the endpoint conditions. Viewing the reversed laws in the full path space gives exactly the subspace topology on laws carried by paths ending at $x_0$. Indeed an isometric subspace inclusion induces an isometry for $\LP$ on finite laws by the finite tests in Section~\ref{sec:top}. This identifies the two input conventions.
+
+For $r\ge2$ use free paths with projection
+\[
+ \gamma\longmapsto\bigl(\gamma(i/(r-1))\bigr)_{0\le i<r}.
+\]
+These are the evaluation times in \cite[Definition~6.1]{kw} and \cite[Definitions~3.1--3.2]{j} with indices shifted by one. The evaluation maps are continuous. Applying the sectional assertion at each support bound proves both equalities, with $r=2$ giving ordinary topological complexity.
+\end{proof}
+
+Dranishnikov and Jauhari \cite[Sec.~2]{dj} work with path-connected metric ANRs. Jauhari \cite[Notations and conventions]{j} uses path-connected metric spaces. The argument here applies to the stated path-space definitions on every nonempty path-connected metrizable space. Neither an ANR condition nor compactness of the path space enters the proof. Since the compact-open topology depends only on the topology of $X$, Lemma~\ref{weak} gives the asserted metric independence on both path spaces.
+
+\clearpage
+\section*{Scope of the Lean formalization}
+
+The accompanying source uses Lean~4.37.1 and Mathlib. A finite law is represented by its integration functional together with a witness that it comes from a finite probability list. The topology $Q$ is tested on lists, $L$ on finite subsets, and $W_p$ by the infimum over finite couplings. The path identities are proved in \texttt{KW.metrizable\_version}. The code includes a direct fixed-stage proof in addition to the common deformation used here.
+
+The following declarations lie in the namespace \texttt{KW.R}. The simplex argument uses a local adaptation of the Scarf--Brouwer formalization of Lyu and Li \cite{ll}.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}ll@{}}
+\hline
+\textbf{Result} & \textbf{Lean declarations}\\
+\hline
+Theorem~\ref{intro}, sections & \texttt{concreteFibers}, \texttt{allFibres}\\
+Theorem~\ref{main} & \texttt{Hereditary.C05}\\
+Proposition~\ref{compact} & \texttt{criterion}, \texttt{promoteMap}\\
+Proposition~\ref{stages} & \texttt{fixedQuotient}, \texttt{separate}\\
+Theorem~\ref{reg} & \texttt{regularization}, \texttt{Transport.simultaneous}\\
+Corollary~\ref{discrete} & \texttt{Hereditary.unrestrictedCriterion}\\
+Proposition~\ref{finite} & \texttt{stageSmall}, \texttt{arbitraryInverse}\\
+\hline
+\end{tabular}
+\end{center}
+
+In \texttt{Hereditary.C05}, the point $o\in E$ supplies a center for the moment and witnesses nonemptiness. For $E$ in universe $u$, the universal test quantifies over parameter spaces in \texttt{Type (max u v)} to accommodate a copy of the space of laws. The forward implication also holds for arbitrary \texttt{Type v}.
+
+For Lemma~\ref{lift} the formal proof uses a fixed positive time, which suffices for Theorem~\ref{main}. The joint positive-time statement of this lemma, the metric-dependence example, the open-cover observation, the comparison with the neighborhood description of \cite{cu}, the convenient-category discussion, Examples~\ref{missing} and~\ref{variable}, and the interpretation of the cited definitions are supplied here as paper arguments.
+
+\paragraph{Use of AI.}
+AI tools contributed to the construction and proof of the regularization and comparison results, the Lean formalization, literature searches, manuscript drafting and checks of the arguments. The formal checks concern the specified Lean statements.
+
+
+\clearpage
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{afv} H.~Adams, F.~Frick and \v{Z}.~Virk.
+\emph{Vietoris thickenings and complexes have isomorphic homotopy groups}.
+\arxiv{2206.08812v2}.
+\bibitem{akv} H.~Adams, A.~Karassev and \v{Z}.~Virk.
+\emph{Vietoris thickenings and complexes of manifolds are homotopy equivalent}.
+\arxiv{2512.23108v1}.
+\bibitem{cu} T.~K.~Cu.
+\href{https://js.vnu.edu.vn/MaP/article/download/3995/3726}{\emph{Probability measures with finite supports on topological spaces}}.
+VNU Journal of Science, Mathematics--Physics (2003), 22--31.
+\bibitem{dg} N.~Daundkar and J.~M.~Garc\'ia-Calcines.
+\emph{New bounds on distributional sectional category and applications to distributional homotopic distance}. \arxiv{2608.08298v2}.
+\bibitem{d} A.~Dranishnikov.
+\emph{Distributional topological complexity of groups}. \arxiv{2404.03041v2}.
+\bibitem{dj} A.~Dranishnikov and E.~Jauhari.
+\emph{Distributional topological complexity and LS-category}. In \emph{Topology and AI}, EMS Press (2024), 363--385. \arxiv{2401.04272v2}.
+\bibitem{gil} P.~Gillespie.
+\emph{Vietoris thickenings and complexes are weakly homotopy equivalent}.
+J. Appl. Comput. Topol. \textbf{8} (2024), 35--53. \arxiv{2303.01019}.
+\bibitem{j} E.~Jauhari.
+\emph{On sequential versions of distributional topological complexity}.
+Topology Appl. \textbf{363} (2025), 109271. \arxiv{2401.17218v4}.
+\bibitem{jk} E.~Jauhari and B.~Knudsen.
+\emph{Motion planning invariants and families of subgroups}. \arxiv{2609.30579v1}.
+\bibitem{kk} S.~Kallel and R.~Karoui.
+\href{https://doi.org/10.1515/ans-2011-0106}{\emph{Symmetric joins and weighted barycenters}}.
+Adv. Nonlinear Stud. \textbf{11} (2011), 117--143.
+\bibitem{kw} B.~Knudsen and S.~Weinberger.
+\href{https://doi.org/10.1137/24M1635004}{\emph{Analog category and complexity}}.
+SIAM J. Appl. Algebra Geom. \textbf{8} (2024), 713--732. \arxiv{2401.15667v2}.
+\bibitem{kwf} B.~Knudsen and S.~Weinberger.
+\href{https://doi.org/10.2140/agt.2026.26.1585}{\emph{On the analog category of finite groups}}.
+Algebr. Geom. Topol. \textbf{26} (2026), 1585--1596. \arxiv{2411.14958v2}.
+\bibitem{ll} Y.~Lyu and K.~Li.
+\emph{Formalizing Scarf, Brouwer, and Nash in Lean}. \arxiv{2607.05987}.
+\href{https://github.com/math-xmum/Brouwer/tree/0733484a2d5abc562d22dadd403e8a9006730448}{Companion Lean sources, revision \texttt{0733484a2d5a}}.
+\end{thebibliography}
+\end{document}

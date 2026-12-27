@@ -1,0 +1,7 @@
+claim	paper	declarations
+C01	2.1,2.3	KW.R.weakAll KW.R.Transport.wassersteinOpen KW.R.sandwich KW.R.fixedQuotient KW.R.separate
+C02	5.1	KW.R.stageSmall KW.R.arbitraryInverse
+C03	1.1,Section 5	KW.R.concreteFibers KW.R.allFibres KW.literal_sections KW.category KW.ordinary KW.sequential KW.metrizable_version
+C04	3.1	KW.R.regularization KW.R.Transport.simultaneous
+C05	1.2,4.1-4.3	KW.R.simplexFixed KW.R.fullFaceOfFP KW.R.localNecessary KW.R.Hereditary.localBridge KW.R.Hereditary.iffReduction KW.R.Hereditary.iffUniversal KW.R.Hereditary.threeConditions KW.R.Hereditary.allIdentities KW.R.Hereditary.anyParameter KW.R.Hereditary.sameInfimum KW.R.Hereditary.emptyCost KW.R.Hereditary.C05 KW.R.Hereditary.unrestrictedCriterion KW.R.Hereditary.noUniformRemoval
+C10	2.2,paragraph following	KW.R.criterion KW.R.promoteMap
