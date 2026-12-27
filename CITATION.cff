@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite the preprint for the mathematical results and the archived version of the paper."
+title: "Support-decreasing regularization and the Knudsen–Weinberger conjecture"
+authors:
+  - family-names: Coshida
+    given-names: Tae
+repository-code: "https://github.com/taecoshida/knudsen-weinberger"
+url: "https://zenodo.org/records/25699456"
+preferred-citation:
+  type: unpublished
+  title: "Support-decreasing regularization and the Knudsen–Weinberger conjecture"
+  authors:
+    - family-names: Coshida
+      given-names: Tae
+  year: 2026
+  version: "v1"
+  doi: "10.5281/zenodo.25699456"
+  url: "https://zenodo.org/records/25699456"
+  notes: "Preprint. Zenodo."
