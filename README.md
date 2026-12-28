@@ -1,6 +1,6 @@
 # Support-decreasing regularization and the Knudsen–Weinberger conjecture
 
-**Tae Coshida**
+**Tae Coshida** · [Hexagon 2612.09681v1](https://hexagonmath.org/2612.09681v1) · [Research index](https://github.com/taecoshida/mathematical-discoveries#hexagon)
 
 How many paths must a continuous randomized planner be allowed to use? The two topologies considered here can disagree even on measures with two atoms. Theorem 1.1 compares the existence of planners at each support bound by regularizing their laws inside the original fibers. Theorem 1.2 identifies exactly which hereditary support families admit this procedure.
 
